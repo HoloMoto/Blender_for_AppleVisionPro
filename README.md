@@ -22,7 +22,7 @@ Status
 |---|---|
 | Track | **Blender 5.0 line** (marketing `5.0.1`) |
 | Branch | **`immersive-space`** (remote `visionpro` → [HoloMoto/Blender_for_AppleVisionPro](https://github.com/HoloMoto/Blender_for_AppleVisionPro)) |
-| Latest TestFlight (Vision Pro) | **161** — Muse brush marking menu: opens at the pen tip only after holding the select button (5 s default, adjustable), pick by pointing the tip and releasing, Voxel Remesh coarse/medium/fine in the menu; includes 160 Immersive stability (no jitter, pan off in Immersive, origin reset), 159 spatial sculpt, 158 touch navigation, 157 Preferences persistence |
+| Latest TestFlight (Vision Pro) | **162** — RealityKit Bloom on emissive Immersive materials (`BloomComponent`, visionOS 27+; built with Xcode 27 / XROS 27 SDK, MinimumOS 26.0). Includes 161 Muse marking menu + Remesh, 160 Immersive stability, 159 spatial sculpt, 158 touch navigation, 157 Preferences persistence. Rollback tag: `vp-tf-161-pre-bloom` |
 | 5.3 line | Paused (`immersive-space-53`). Not shipped until it launches as reliably as 5.0 |
 
 Experimental. Usable for development and testing on device; not a release build.
@@ -38,6 +38,7 @@ Features (visionOS)
 **Immersive Space (RealityKit)**
 
 - Scene mirror into an Immersive Space (USDZ) with object visibility honoring `hide_viewport` / `hide_render`
+- **Bloom** (visionOS 27+): RealityKit hierarchical bloom on emissive materials; strength scales down under thermal pressure
 - **Live Mesh Bridge**: depsgraph-evaluated meshes streamed directly to RealityKit `MeshResource`
   (USD as fallback); Sculpt / Edit updates follow while the pen tip is down
 - Timeline playback drives Immersive refresh (animation via USD keeps materials and normals)
