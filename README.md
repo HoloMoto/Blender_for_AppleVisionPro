@@ -22,7 +22,7 @@ Status
 |---|---|
 | Track | **Blender 5.0 line** (marketing `5.0.1`) |
 | Branch | **`immersive-space`** (remote `visionpro` → [HoloMoto/Blender_for_AppleVisionPro](https://github.com/HoloMoto/Blender_for_AppleVisionPro)) |
-| Latest TestFlight (Vision Pro) | **162** — RealityKit Bloom on emissive Immersive materials (`BloomComponent`, visionOS 27+; built with Xcode 27 / XROS 27 SDK, MinimumOS 26.0). Includes 161 Muse marking menu + Remesh, 160 Immersive stability, 159 spatial sculpt, 158 touch navigation, 157 Preferences persistence. Device gate passed. Rollback tags: `vp-tf-161-pre-bloom`, **`vp-tf-162-pre-spatial-shading`** (checkpoint before resuming Mat / spatial Shading board) |
+| Latest TestFlight (Vision Pro) | **163** — Spatial Shading board resume (Mat → 空間ボード: 16 nodes, sock-offset wires, yellow connect preview; crash-safe: no socket spheres / Attachments / generateText). Built Xcode 27 / XROS 27, MinimumOS 26.0. Includes 162 Bloom, 161 Muse menu + Remesh, 160 Immersive stability, 159 spatial sculpt. sim gate PASS; **device gate pending**. Rollback: **`vp-tf-162-pre-spatial-shading`** |
 | 5.3 line | Paused (`immersive-space-53`). Not shipped until it launches as reliably as 5.0 |
 
 Experimental. Usable for development and testing on device; not a release build.
