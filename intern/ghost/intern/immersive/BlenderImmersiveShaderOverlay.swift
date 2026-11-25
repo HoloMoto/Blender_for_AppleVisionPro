@@ -3,12 +3,13 @@
  * SPDX-License-Identifier: GPL-2.0-or-later */
 
 /**
- * Spatial Shading overlay — Build 87 (crash fix).
+ * Spatial Shading overlay — Build 87 crash fix, resumed post TF-162.
  *
- * - No socket spheres, no generateText, no HoverEffect
- * - No SwiftUI Attachments reparented under graphRoot (Build 86 SIGTRAP)
- * - Bodies + kind stripe + directional links (max 8)
- * - Node names shown on Hand / Studio only (option B)
+ * - No generateText, no HoverEffect, no SwiftUI Attachments under graphRoot
+ *   (Build 86 SIGTRAP). Socket spheres stay off (entity-count crash).
+ * - Bodies + kind stripe + directional links (max 16)
+ * - Link ends offset by socket index; connect-target preview while dragging
+ * - Node names on Hand / Studio (spatial text still avoided)
  * - Opt-in: `spatialBoardWanted` only
  */
 
@@ -39,6 +40,8 @@ import UIKit
     private var positions: [SIMD3<Float>] = []
     private var kinds: [Int] = []
     private var selectedFlags: [Bool] = []
+    private var inCounts: [Int] = []
+    private var outCounts: [Int] = []
     private var attached = false
     private var lastSignature: UInt64 = 0
     private var isDragging = false
@@ -58,10 +61,14 @@ import UIKit
     private let stripeSize = SIMD3<Float>(0.10, 0.01, 0.006)
     /** Larger than visual so pinch is easier. */
     private let hitSize = SIMD3<Float>(0.16, 0.09, 0.05)
-    private let maxNodes = 8
+    private let maxNodes = 16
+    private let maxLinks = 48
     private let dropConnectDistance: Float = 0.075
     private let wireRadius: Float = 0.0045
     private let tipRadius: Float = 0.008
+    private let sockSlotPitch: Float = 0.014
+    /** Index of nearest connect target while dragging (−1 = none). */
+    private var hoverConnectIndex: Int = -1
 
     func attach(to worldRoot: Entity) {
       if !attached {
@@ -98,10 +105,13 @@ import UIKit
       lastSignature = 0
       isDragging = false
       dragIndex = nil
+      hoverConnectIndex = -1
       nodeNames.removeAll()
       positions.removeAll()
       kinds.removeAll()
       selectedFlags.removeAll()
+      inCounts.removeAll()
+      outCounts.removeAll()
       /* Only remove entities we own — never touch Attachment-managed children. */
       for e in bodyEntities { e.removeFromParent() }
       bodyEntities.removeAll()
@@ -173,12 +183,16 @@ import UIKit
       positions.removeAll(keepingCapacity: true)
       kinds.removeAll(keepingCapacity: true)
       selectedFlags.removeAll(keepingCapacity: true)
+      inCounts.removeAll(keepingCapacity: true)
+      outCounts.removeAll(keepingCapacity: true)
       for i in 0..<nCount {
         let o = i * 6
         let local = SIMD3(nodePacked[o] * scale, nodePacked[o + 1] * scale, 0)
         positions.append(boardOrigin + local)
         kinds.append(Int(nodePacked[o + 2].rounded()))
         selectedFlags.append(nodePacked[o + 3] > 0.5)
+        inCounts.append(max(0, Int(nodePacked[o + 4].rounded())))
+        outCounts.append(max(0, Int(nodePacked[o + 5].rounded())))
       }
 
       while bodyEntities.count < nCount {
@@ -209,7 +223,7 @@ import UIKit
         stripe.position = positions[i] + SIMD3(0, bodySize.y * 0.5 + 0.008, bodySize.z * 0.35)
       }
       applyBodyMaterials()
-      rebuildLinks(linkPacked: linkPacked, linkCount: min(linkCount, 24))
+      rebuildLinks(linkPacked: linkPacked, linkCount: min(linkCount, maxLinks))
     }
 
     private func applyBodyMaterials() {
@@ -219,10 +233,14 @@ import UIKit
         let tint = Self.kindColor(kind)
         let selected = i < selectedFlags.count ? selectedFlags[i] : false
         let dragging = isDragging && dragIndex == i
+        let hoverTarget = isDragging && hoverConnectIndex == i
         let flash = connectFlashIndex == i && Date() < connectFlashUntil
         let color: UIColor
         if flash {
           color = UIColor.systemGreen.withAlphaComponent(0.95)
+        }
+        else if hoverTarget {
+          color = UIColor.systemYellow.withAlphaComponent(0.98)
         }
         else if dragging {
           color = UIColor.systemCyan.withAlphaComponent(0.98)
@@ -234,10 +252,12 @@ import UIKit
           color = tint.withAlphaComponent(0.9)
         }
         e.model?.materials = [
-          SimpleMaterial(color: color, isMetallic: selected || dragging || flash)
+          SimpleMaterial(
+            color: color, isMetallic: selected || dragging || flash || hoverTarget)
         ]
         var s: Float = 1.0
         if dragging { s = 1.14 }
+        else if hoverTarget { s = 1.16 }
         else if selected { s = 1.08 }
         else if flash { s = 1.12 }
         e.scale = SIMD3(repeating: s)
@@ -255,16 +275,28 @@ import UIKit
       }
     }
 
+    private func sockYOffset(index: Int, countHint: Int) -> Float {
+      let n = max(1, countHint)
+      let mid = Float(n - 1) * 0.5
+      return (Float(index) - mid) * sockSlotPitch
+    }
+
     private func rebuildLinks(linkPacked: [Int], linkCount: Int) {
       struct Seg { var a: SIMD3<Float>; var b: SIMD3<Float> }
       var segs: [Seg] = []
       if linkPacked.count >= linkCount * 4 {
         for i in 0..<linkCount {
           let from = linkPacked[i * 4]
+          let fromOut = linkPacked[i * 4 + 1]
           let to = linkPacked[i * 4 + 2]
+          let toIn = linkPacked[i * 4 + 3]
           guard from >= 0, from < positions.count, to >= 0, to < positions.count else { continue }
-          let outOff = SIMD3(bodySize.x * 0.48, 0, 0)
-          let inOff = SIMD3(-bodySize.x * 0.48, 0, 0)
+          let fromOutCount = from < outCounts.count ? max(1, outCounts[from]) : max(1, fromOut + 1)
+          let toInCount = to < inCounts.count ? max(1, inCounts[to]) : max(1, toIn + 1)
+          let outOff = SIMD3(
+            bodySize.x * 0.48, sockYOffset(index: max(0, fromOut), countHint: fromOutCount), 0)
+          let inOff = SIMD3(
+            -bodySize.x * 0.48, sockYOffset(index: max(0, toIn), countHint: toInCount), 0)
           segs.append(Seg(a: positions[from] + outOff, b: positions[to] + inOff))
         }
       }
@@ -344,19 +376,12 @@ import UIKit
       pos.z = boardOrigin.z
       bodyEntities[idx].position = pos
       if idx < positions.count { positions[idx] = pos }
+      hoverConnectIndex = nearestConnectIndex(from: idx, at: pos) ?? -1
       applyBodyMaterials()
       return true
     }
 
-    func dragEnded(hitEntity: Entity?) {
-      _ = hitEntity
-      guard isDragging, let idx = dragIndex, idx < bodyEntities.count, idx < nodeNames.count else {
-        isDragging = false
-        dragIndex = nil
-        return
-      }
-      let pos = bodyEntities[idx].position
-
+    private func nearestConnectIndex(from idx: Int, at pos: SIMD3<Float>) -> Int? {
       var bestIdx: Int?
       var bestDist = dropConnectDistance
       for j in 0..<bodyEntities.count where j != idx {
@@ -366,7 +391,19 @@ import UIKit
           bestIdx = j
         }
       }
-      if let bestIdx, bestIdx < nodeNames.count {
+      return bestIdx
+    }
+
+    func dragEnded(hitEntity: Entity?) {
+      _ = hitEntity
+      guard isDragging, let idx = dragIndex, idx < bodyEntities.count, idx < nodeNames.count else {
+        isDragging = false
+        dragIndex = nil
+        hoverConnectIndex = -1
+        return
+      }
+      let pos = bodyEntities[idx].position
+      if let bestIdx = nearestConnectIndex(from: idx, at: pos), bestIdx < nodeNames.count {
         let from = nodeNames[idx]
         let to = nodeNames[bestIdx]
         from.withCString { f in
@@ -382,6 +419,7 @@ import UIKit
       nodeNames[idx].withCString { WM_IOS_immersive_shader_move_node($0, canvasX, canvasY) }
       isDragging = false
       dragIndex = nil
+      hoverConnectIndex = -1
       lastSignature = 0
       applyBodyMaterials()
     }

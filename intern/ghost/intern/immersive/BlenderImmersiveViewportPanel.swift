@@ -306,7 +306,9 @@ import UIKit
     @ViewBuilder private var materialTab: some View {
       Text("Shading エディタ")
         .font(.caption.weight(.semibold))
-      Text("Mat後に「空間ボード ON」。色付き箱を掴んで移動、重ねると自動配線。ノード名はHandに大きく表示。")
+      Text(
+        "Mat後に「空間ボード ON」。色付き箱を掴んで移動、近づけると黄く光り離すと自動配線。最大16ノード。ノード名はHand／Studio。"
+      )
         .font(.caption2)
         .foregroundStyle(.secondary)
         .fixedSize(horizontal: false, vertical: true)
@@ -423,7 +425,7 @@ import UIKit
           .buttonStyle(.bordered)
           .tint(.red)
 
-          ForEach(0..<min(shaderPropCount, 4), id: \.self) { i in
+          ForEach(0..<min(shaderPropCount, 8), id: \.self) { i in
             if shaderPropPacked.count >= (i + 1) * 8, i < shaderPropNames.count {
               studioPropStepper(index: i)
             }

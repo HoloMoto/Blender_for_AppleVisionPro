@@ -6505,9 +6505,10 @@ static void wm_ios_immersive_publish_shader_graph(bContext *C)
 
   bNodeTree *ntree = ma->nodetree;
 
-  constexpr int kMaxNodes = 8;
-  constexpr int kMaxLinks = 24;
-  constexpr int kMaxSocks = 64;
+  /* Spatial board: raised from 8/24 after TF-162 checkpoint (still capped for RealityKit). */
+  constexpr int kMaxNodes = 16;
+  constexpr int kMaxLinks = 48;
+  constexpr int kMaxSocks = 96;
   constexpr int kStride = 6;
   constexpr int kLinkStride = 4;
   float node_packed[kMaxNodes * kStride];
