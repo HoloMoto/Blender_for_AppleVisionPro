@@ -22,7 +22,7 @@ Status
 |---|---|
 | Track | **Blender 5.0 line** (marketing `5.0.1`) |
 | Branch | **`immersive-space`** (remote `visionpro` → [HoloMoto/Blender_for_AppleVisionPro](https://github.com/HoloMoto/Blender_for_AppleVisionPro)) |
-| Latest TestFlight (Vision Pro) | **162** — RealityKit Bloom on emissive Immersive materials (`BloomComponent`, visionOS 27+; built with Xcode 27 / XROS 27 SDK, MinimumOS 26.0). Includes 161 Muse marking menu + Remesh, 160 Immersive stability, 159 spatial sculpt, 158 touch navigation, 157 Preferences persistence. Rollback tag: `vp-tf-161-pre-bloom` |
+| Latest TestFlight (Vision Pro) | **162** — RealityKit Bloom on emissive Immersive materials (`BloomComponent`, visionOS 27+; built with Xcode 27 / XROS 27 SDK, MinimumOS 26.0). Includes 161 Muse marking menu + Remesh, 160 Immersive stability, 159 spatial sculpt, 158 touch navigation, 157 Preferences persistence. Device gate passed. Rollback tags: `vp-tf-161-pre-bloom`, **`vp-tf-162-pre-spatial-shading`** (checkpoint before resuming Mat / spatial Shading board) |
 | 5.3 line | Paused (`immersive-space-53`). Not shipped until it launches as reliably as 5.0 |
 
 Experimental. Usable for development and testing on device; not a release build.
@@ -39,6 +39,7 @@ Features (visionOS)
 
 - Scene mirror into an Immersive Space (USDZ) with object visibility honoring `hide_viewport` / `hide_render`
 - **Bloom** (visionOS 27+): RealityKit hierarchical bloom on emissive materials; strength scales down under thermal pressure
+- **Spatial Shading board (Mat, WIP)**: opt-in Immersive node boxes for the active material (Hand Menu Mat → 空間ボード ON); move / auto-wire / add-delete from Studio. Crash-hardened simplified board (max 8 nodes, no socket spheres) — full Shading-editor parity not done yet
 - **Live Mesh Bridge**: depsgraph-evaluated meshes streamed directly to RealityKit `MeshResource`
   (USD as fallback); Sculpt / Edit updates follow while the pen tip is down
 - Timeline playback drives Immersive refresh (animation via USD keeps materials and normals)

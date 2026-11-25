@@ -49318,22 +49318,6 @@ msgid "New Slot"
 msgstr "ﭦﻼ﻿ﺳ ﺎﯿﻧ"
 
 
-msgid ""
-"Un-assign the assigned Action Slot from an Action constraint.\n"
-"\n"
-"    Note that _which_ constraint should get this slot unassigned must be set in\n"
-"    the \"constraint\" context pointer, using:\n"
-"\n"
-"    >>> layout.context_pointer_set(\"constraint\", constraint)\n"
-"    "
-msgstr ""
-"\n"
-" ﮯﺋﻮﮨ ﮯﺗﺮﮐ ﻝﺎﻤﻌﺘﺳﺍ ﮯﺳﺍ ﮯﯿﮨﺎﭼ ﺎﻧﺎﺟ ﺎﯿﮐ ﺾﯾﻮﻔﺗ ﺮﯿﻏ ﻮﮐ ﭦﻼ﻿ﺳ ﺱﺍ ﻮﮐ ﭦﻭﺎﮐﺭ _ﯽﺳ ﻥﻮﮐ_ ﮧﮐ ﮟﯾﺮﮐ ﭦﻮﻧ \n"
-"\n"
-"۔ﮟﯾﺮﮐ ﺾﯾﻮﻔﺗ ﺮﯿﻏ ﻮﮐ ﭦﻼ﻿ﺳ ﻦﺸﮑﯾﺍ ﮦﺩﺮﮐ ﺾﯾﻮﻔﺗ ﮯﺳ ﭦﻭﺎﮐﺭ ﻦﺸﮑﯾﺍ \"constraint\" ﮯﯿﮨﺎﭼ ﺎﻧﻮﮨ ﭧﯿﺳ ﮟﯿﻣ ﺮﭩﻨﺋﺍﻮﭘ ﮯﮐ ﻕﺎﺒﺳ ﻭ ﻕﺎﯿﺳ:\n"
-"\n"
-" >>> layout.context_pointer_set (\"ﭦﻭﺎﮐﺭ ،\"ﯼﺭﻮﺒﺠﻣ)    "
-
 
 msgctxt "Operator"
 msgid "Unassign Slot"
@@ -85981,12 +85965,6 @@ msgid "Rename Marker"
 msgstr "ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﻡﺎﻧ ﺎﮐ ﺮﮐﺭﺎﻣ"
 
 
-msgid ""
-"\n"
-"    Popover panel for adding extra options that don't fit in the tool settings header\n"
-"    "
-msgstr "    "
-
 
 msgid "Extra Options"
 msgstr "ﺕﺍﺭﺎﯿﺘﺧﺍ ﯽﻓﺎﺿﺍ"
@@ -122399,13 +122377,6 @@ msgid "Choose {} data-block to be assigned to this user"
 msgstr "ﮟﯾﺮﮐ ﺏﺎﺨﺘﻧﺍ ﺎﮐ ﮎﻼ﻿ﺑ ﺎﭩﯾﮈ {} ﮯﯿﻟ ﮯﮐ ﮯﻧﺮﮐ ﺾﯾﻮﻔﺗ ﻮﮐ ﻑﺭﺎﺻ ﺱﺍ"
 
 
-msgid ""
-"Source library: {}\n"
-"{}"
-msgstr ""
-"\n"
-"{} :ﯼﺮﯾﺮﺒﺋﻻ﻿ ﺬﺧﺎﻣ{}"
-
 
 msgctxt "Operator"
 msgid "Click"
@@ -127226,15 +127197,6 @@ msgid "Restrict editing of strokes and keyframes in this layer"
 msgstr "ﮟﯾﺮﮐ ﺩﻭﺪﺤﻣ ﻮﮐ ﺮﺋﺎﻔﯾﮈﻮﻣ ﯽﮐ ﮞﻮﻤﯾﺮﻓ ﯼﺪﯿﻠﮐ ﺭﻭﺍ ﮎﻭﺮﭩﺳﺍ ﮟﯿﻣ ﺕﺮﭘ ﺱﺍ"
 
 
-msgid ""
-"Temporarily hide in viewport\n"
-" • Ctrl to isolate collection\n"
-" • Shift to set inside collections and objects"
-msgstr ""
-"\n"
-"ﮟﯿﺋﺎﭙﮭﭼ ﺮﭘ ﺭﻮﻃ ﯽﺿﺭﺎﻋ ﮟﯿﻣ ﭦﺭﻮﭘ ﻮﯾﻭ • Ctrl to ﺎﻧﺮﮐ ﮓﻠﮭﺗ ﮓﻟﺍ collection\n"
-" • ﭧﻔﺷ to set ﮯﻋﻮﻤﺠﻣ ﺭﺪﻧﺍ and ءﺎﯿﺷﺍ"
-
 
 msgid ""
 "Mask out objects in collection from view layer\n"
@@ -127245,15 +127207,6 @@ msgstr ""
 "ﮟﯾﺮﮐ ﭦﺅﺁ ﮏﺳﺎﻣ ﻮﮐ ءﺎﯿﺷﺍ ﺩﻮﺟﻮﻣ ﮟﯿﻣ ﻦﺸﮑﯿﻠﮐ ﮯﺳ ﺮﺌﯿﻟ ﻮﯾﻭ Ctrl\n"
 " • ﮟﯾﺮﮐ ﭧﻔﺷ ﮯﯿﻟ ﮯﮐ ﮯﻧﺮﮐ ﭧﯿﺳ ﺭﺪﻧﺍ ﮯﮐ ﻦﺸﮑﯿﻠﮐ"
 
-
-msgid ""
-"Objects in collection only contribute indirectly (through shadows and reflections) in the view layer\n"
-" • Ctrl to isolate collection\n"
-" • Shift to set inside collections"
-msgstr ""
-"\n"
-"ﮟﯿﮨ ﮯﺘﻟﺍﮈ ﮧﺼﺣ (ﮯﻌﯾﺭﺫ ﮯﮐ ﯽﺳﺎﮑﻋ ﺭﻭﺍ ﮯﺋﺎﺳ) ﮧﻄﺳﺍﻮﻟﺎﺑ ﮟﯿﻣ  ﺕﺮﭘ  ﻮﯾﻭ ﻑﺮﺻ ءﺎﯿﺷﺍ ﺩﻮﺟﻮﻣ ﮟﯿﻣ ﮧﻋﻮﻤﺠﻣ • Ctrl to ﺎﻧﺮﮐ ﮓﻠﮭﺗ ﮓﻟﺍ collection\n"
-" • ﭧﻔﺷ to set ﮯﻋﻮﻤﺠﻣ ﺭﺪﻧﺍ"
 
 
 msgid ""
@@ -127697,13 +127650,6 @@ msgstr "ﻢﺠﺣ ﺎﮐ ﺪﻨﮬﺩ"
 msgid "Level Set"
 msgstr "ﭧﯿﺳ ﻝﻮﯿﻟ"
 
-
-msgid ""
-"Byte Color (sRGB encoded):\n"
-"{}  {}  {}  {}"
-msgstr ""
-"\n"
-":(sRGB encoded) ﺮﻠﮐ ﭧﺋﺎﺑ{}  {}  {}  {}"
 
 
 msgid "Data Set"
@@ -130124,13 +130070,6 @@ msgstr "ﮯﮨ %s‬‪ ﻢﺴﻗ ﮧﻨﯿﻌﺘﻣ ﺮﯿﻏ ﮟﯿﻣ '%s‬�
 msgid "Node type %s undefined"
 msgstr "ﯽﺌﮔ ﯽﮐ ﮟﯿﮩﻧ ﺖﺣﺎﺿﻭ ﯽﮐ %s‬‪ ﻢﺴﻗ ﯽﮐ ﮈﻮﻧ"
 
-
-msgid ""
-"Cannot add node of type %s to node tree '%s'\n"
-"  %s"
-msgstr ""
-"\n"
-"ﺎﺘﮑﺳ ﺎﺟ ﺎﯿﮐ ﮟﯿﮩﻧ ﻞﻣﺎﺷ ﮈﻮﻧ ﺎﮐ ﻢﺴﻗ %s‬‪ ﮟﯿﻣ '%s‬‪' ﯼﺮﭨ ﮈﻮﻧ  ‪%s‬"
 
 
 msgid "Cannot add node of type %s to node tree '%s'"
